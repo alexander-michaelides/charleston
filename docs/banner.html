@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><title>README banner</title>
+<!-- Mahjong tiles, ray traced and then drawn in plain ASCII. Open at 1600x640, double pixel density, and save a screenshot as docs/banner.png. -->
+<style>body { margin: 0; background: #000; overflow: hidden } canvas { display: block; width: 1600px }</style>
+<canvas id="out" width="3200" height="1280"></canvas>
+<script>
+const COLS = 200, ROWS = 46, CW = 1600 / COLS, CH = 640 / ROWS, SS = 3;
+const INK = { r: [255, 62, 48], g: [38, 208, 124], b: [74, 144, 255], k: [120, 112, 100] };
+const IVORY = [246, 236, 212], BACK = [240, 146, 30];
+
+// What is engraved on each tile, drawn once and looked up where a ray lands.
+const FW = 132, FH = 180;
+function face(draw) {
+  const c = document.createElement('canvas'); c.width = FW; c.height = FH;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineCap = 'round'; draw(g);
+  return g.getImageData(0, 0, FW, FH).data;
+}
+const css = (k) => `rgb(${INK[k]})`;
+const han = (s, size, k, y = 94) => (g) => { g.fillStyle = css(k); g.font = `900 ${size}px "Songti SC", STSong, serif`; g.lineWidth = 5; g.strokeStyle = css(k); g.fillText(s, 66, y); g.strokeText(s, 66, y); };
+const ring = (g, x, y, r, a, b) => { g.strokeStyle = css(a); g.lineWidth = r * .36; g.beginPath(); g.arc(x, y, r * .8, 0, 7); g.stroke(); g.fillStyle = css(b); g.beginPath(); g.arc(x, y, r * .34, 0, 7); g.fill(); };
+const stick = (g, x, y, h, k) => { g.strokeStyle = css(k); g.lineWidth = 13; g.beginPath(); g.moveTo(x, y - h / 2); g.lineTo(x, y + h / 2); g.stroke(); };
+const FACE = {
+  dragon: face(han('中', 122, 'r')),
+  crak: face((g) => { han('八', 74, 'b', 48)(g); han('萬', 86, 'r', 126)(g); }),
+  dots: face((g) => { ring(g, 66, 50, 34, 'g', 'r'); ring(g, 66, 131, 34, 'b', 'r'); }),
+  bams: face((g) => { for (const x of [32, 66, 100]) { stick(g, x, 52, 42, 'g'); stick(g, x, 128, 42, 'b'); } }),
+  joker: face((g) => { g.fillStyle = css('r'); g.font = '900 150px Futura, sans-serif'; g.fillText('J', 66, 100); }),
+};
+
+// Tiles: middle (x, y, z), turn about x, y and z, and face.
+const TILES = [
+  [-7.0, 1.75, .3, .2, .12, .2, 'crak'], [-3.55, 1.95, -.3, -.2, -.36, -.13, 'dots'], [0, 1.8, -.9, .16, .34, .07, 'dragon'],
+  [3.6, 1.95, -.2, -.2, -.38, -.16, 'joker'], [6.95, 1.75, .5, .2, .3, .22, 'bams'],
+].map(([x, y, z, a, b, c, f]) => {
+  const [sa, ca, sb, cb, sc, cc] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b), Math.sin(c), Math.cos(c)];
+  return { p: [x, y, z], f: FACE[f], m: [[cb * cc, cb * sc, -sb], [sa * sb * cc - ca * sc, sa * sb * sc + ca * cc, sa * cb], [ca * sb * cc + sa * sc, ca * sb * sc - sa * cc, ca * cb]] };
+});
+const HALF = [1.12, 1.53, .62], ROUND = .16, EYE = [0, .9, -13], ZOOM = 1.5;
+const mul = (m, v) => m.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+const back = (m, v) => [0, 1, 2].map((i) => m[0][i] * v[0] + m[1][i] * v[1] + m[2][i] * v[2]);
+const dist = (q) => { const d = q.map((v, i) => Math.abs(v) - HALF[i] + ROUND); return Math.hypot(...d.map((v) => Math.max(v, 0))) + Math.min(Math.max(...d), 0) - ROUND; };
+const unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+const SUN = unit([-.3, .7, -1]), RIM = unit([.9, .1, .35]);
+
+function shade(px, py) {
+  const dir = unit([px / ZOOM, py / ZOOM, 1]);
+  let best = null, near = 1e9;
+  for (const t of TILES) {
+    const o = mul(t.m, EYE.map((v, i) => v - t.p[i])), d = mul(t.m, dir);
+    let s = 8, hit = false;
+    for (let i = 0; i < 70 && s < 22; i++) { const r = dist(o.map((v, k) => v + d[k] * s)); if (r < .004) { hit = true; break; } s += r; }
+    if (hit && s < near) { near = s; best = { t, q: o.map((v, k) => v + d[k] * s) }; }
+  }
+  if (!best) return null;
+  const { t, q } = best, e = .003;
+  const n = unit([0, 1, 2].map((i) => { const a = [...q], b = [...q]; a[i] += e; b[i] -= e; return dist(a) - dist(b); }));
+  const w = back(t.m, n);
+  const sun = Math.max(0, w[0] * SUN[0] + w[1] * SUN[1] + w[2] * SUN[2]), rim = Math.max(0, w[0] * RIM[0] + w[1] * RIM[1] + w[2] * RIM[2]);
+  let color = q[2] > .02 ? BACK : IVORY, light = .3 + .72 * sun + .3 * rim, ink = 0;
+  if (n[2] < -.9) {
+    const u = Math.floor((q[0] / HALF[0] * .5 + .5) * FW), v = Math.floor((.5 - q[1] / HALF[1] * .5) * FH), i = (v * FW + u) * 4;
+    if (t.f[i + 3] > 128) { color = [t.f[i], t.f[i + 1], t.f[i + 2]]; ink = 1; light = Math.max(light, .75); }
+  }
+  return { color, light: Math.min(1, light), ink };
+}
+
+const g = out.getContext('2d');
+g.scale(2, 2); g.fillStyle = '#000'; g.fillRect(0, 0, 1600, 640);
+g.font = `700 ${CH * .98}px Menlo, Consolas, monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+const put = (c, r, ch, color) => { g.fillStyle = color; g.fillText(ch, (c + .5) * CW, (r + .5) * CH); };
+const RAMP = " .,:;~=+*oxX#%@";
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  let n = 0, l = 0, ink = 0; const rgb = [0, 0, 0], dye = [0, 0, 0];
+  for (let i = 0; i < SS; i++) for (let j = 0; j < SS; j++) {
+    const x = (c + (i + .5) / SS) * CW, y = (r + (j + .5) / SS) * CH, s = shade((x - 800) / 800, (320 - y) / 800);
+    if (!s) continue;
+    n++; l += s.light; if (s.ink) { ink++; s.color.forEach((v, k) => dye[k] += v); } else s.color.forEach((v, k) => rgb[k] += v);
+  }
+  if (!n) continue;
+  const inked = ink * 2 > n, m = inked ? ink : n - ink, base = (inked ? dye : rgb).map((v) => v / m), glow = l / n, cover = n / (SS * SS);
+  const ch = inked ? '@#%&'[(c * 7 + r * 3) % 4] : RAMP[Math.max(1, Math.round(glow ** 1.5 * cover * .8 * (RAMP.length - 1)))];
+  const k = inked ? 1 : .45 + .55 * glow;
+  put(c, r, ch, `rgb(${base.map((v) => Math.round(v * k))})`);
+}
+
+// The title: block letters with a hard shadow.
+const FONT = {
+  C: ['01111', '11000', '11000', '11000', '11000', '11000', '01111'], H: ['11011', '11011', '11011', '11111', '11011', '11011', '11011'],
+  A: ['01110', '11011', '11011', '11111', '11011', '11011', '11011'], R: ['11110', '11011', '11011', '11110', '11110', '11011', '11011'],
+  L: ['11000', '11000', '11000', '11000', '11000', '11000', '11111'], E: ['11111', '11000', '11000', '11110', '11000', '11000', '11111'],
+  S: ['01111', '11000', '11000', '01110', '00011', '00011', '11110'], T: ['11111', '01100', '01100', '01100', '01100', '01100', '01100'],
+  O: ['01110', '11011', '11011', '11011', '11011', '11011', '01110'], N: ['1100011', '1110011', '1111011', '1111111', '1101111', '1100111', '1100011'],
+};
+const WORD = [...'CHARLESTON'].map((l) => FONT[l]), PX = 3, TOP = 32;
+const lines = Array.from({ length: 7 }, (_, y) => WORD.map((l) => l[y]).join('0')), LEFT = Math.round((COLS - lines[0].length * PX) / 2);
+const on = (c, r) => lines[r - TOP]?.[Math.floor((c - LEFT) / PX)] === '1';
+for (let r = TOP; r < TOP + 9; r++) for (let c = LEFT; c < COLS; c++) {
+  if (on(c, r)) put(c, r, '#', '#fff6e0'); else if (on(c - 2, r - 1)) put(c, r, '/', '#c8261c');
+}
+const line = 'american mahjong engine + bot, written in rust';
+[...line].forEach((ch, i) => put(LEFT + i, TOP + 10, ch, '#b9ae98'));
+</script>

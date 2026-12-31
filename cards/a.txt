@@ -1,0 +1,34 @@
+# Practice card A
+# Original practice hands in the style of a yearly card. Not the official card.
+# value flags pattern      flags: S = numbers may slide, C = concealed, - = none
+# x y z are three different suits; D takes its suit letter; 0 is soap.
+25 - FFF 2026x 222y 6666y
+50 C 2026x 2026y NEWS FF
+25 - FF 222x 444x 666y 888y
+25 - FF 2222x 44y 66y 8888x
+30 - FFF 2468x 222y 8888z
+30 - 2222x 4444y 6666z 88z
+25 S FF 1111x 1111y 1111z
+30 S FFF 11x 111y DDDy 111z
+25 S 11x 222x 3333x 444x 55x
+25 S FF 1111x 2222y 3333z
+25 S 111x 222x 3333y 4444y
+25 S FFFF 111x 2222x 333x
+30 SC FF 111x 222y 333z DDDx
+25 - 111x 333x 5555y 7777y
+25 - FF 3333x 5555y 7777z
+25 - 11x 333x 5555x 777x 99x
+30 - FFF 135x 7777y 9999z
+25 - NNNN EE WW SSSS FF
+25 - NNN EEEE WWWW SSS
+30 - FFF NEWS DDDx DDDDy
+30 - FFF DDDDx DDDy DDDDz
+25 - 333x 666x 6666y 9999y
+25 - FF 3333x 6666y 9999z
+30 - 33x 666x 99x 333y 9999y
+45 S FF 11111x 22y 33333z
+40 S 11111x NNNN DDDDDy
+50 SC FF 11x 22x 33x 11y 22y 33y
+50 SC NN EE WW SS 11x 11y 11z
+50 C FF 2468x 2468y 22z 88z
+50 C 13579x 13579y 11z 99z

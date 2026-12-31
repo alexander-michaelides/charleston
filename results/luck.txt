@@ -1,0 +1,12 @@
+expert vs solid: edge 5.23±0.30 a hand over 40000 deals, wins 25.08% vs 21.98%, threw the winner 10.83% vs 13.29%, wall 5.88%
+expert vs solid: edge 8.55±1.92 as scored, 5.42±1.06 with luck taken off, over 1000 deals (worth 3.3x as many)
+expert vs gambler: edge 5.06±0.31 a hand over 40000 deals, wins 25.70% vs 22.20%, threw the winner 10.85% vs 13.71%, wall 4.21%
+expert vs gambler: edge 6.20±2.02 as scored, 4.48±1.13 with luck taken off, over 1000 deals (worth 3.2x as many)
+expert vs careful: edge 14.20±0.29 a hand over 40000 deals, wins 25.35% vs 17.38%, threw the winner 10.69% vs 9.19%, wall 14.55%
+expert vs careful: edge 16.47±1.81 as scored, 14.59±1.09 with luck taken off, over 1000 deals (worth 2.7x as many)
+solid vs casual: edge 16.58±0.30 a hand over 40000 deals, wins 27.03% vs 17.71%, threw the winner 11.65% vs 14.63%, wall 10.51%
+solid vs casual: edge 18.44±1.88 as scored, 15.27±1.27 with luck taken off, over 1000 deals (worth 2.2x as many)
+table vs turtle: edge 26.13±0.27 a hand over 40000 deals, wins 27.16% vs 12.64%, threw the winner 10.66% vs 7.13%, wall 20.40%
+table vs turtle: edge 23.91±1.72 as scored, 25.01±1.16 with luck taken off, over 1000 deals (worth 2.2x as many)
+beginner vs casual: edge -38.03±0.25 a hand over 40000 deals, wins 6.90% vs 26.99%, threw the winner 11.70% vs 8.55%, wall 32.22%
+beginner vs casual: edge -38.27±1.46 as scored, -38.89±1.39 with luck taken off, over 1000 deals (worth 1.1x as many)

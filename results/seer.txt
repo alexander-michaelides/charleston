@@ -1,0 +1,1 @@
+seer vs expert: edge 1.32±0.70 as scored, 1.23±0.42 with luck taken off, over 6000 deals (worth 2.7x as many)

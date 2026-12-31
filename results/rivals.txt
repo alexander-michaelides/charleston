@@ -1,0 +1,11 @@
+card b: expert vs run:bun rivals/coach.js: edge 55.38±1.14 a hand over 2000 deals, wins 35.10% vs 6.54%, threw the winner 9.30% vs 12.61%, wall 16.73%
+card b: expert vs run:bun rivals/room.js: edge 67.69±1.00 a hand over 2000 deals, wins 39.38% vs 4.49%, threw the winner 7.88% vs 15.34%, wall 12.28%
+card b: expert vs run:rivals/tutor/out/tutor: edge 44.78±1.22 a hand over 2000 deals, wins 31.50% vs 8.47%, threw the winner 9.49% vs 10.80%, wall 20.05%
+card c: expert vs run:bun rivals/coach.js: edge 45.26±1.06 a hand over 2000 deals, wins 32.90% vs 7.20%, threw the winner 9.21% vs 11.10%, wall 19.80%
+card c: expert vs run:bun rivals/room.js: edge 58.21±0.99 a hand over 2000 deals, wins 38.54% vs 5.64%, threw the winner 7.42% vs 15.44%, wall 11.65%
+card c: expert vs run:rivals/tutor/out/tutor: edge 41.93±1.16 a hand over 2000 deals, wins 31.43% vs 8.45%, threw the winner 9.12% vs 11.00%, wall 20.25%
+card c: expert vs run:bun rivals/coach.js 0.15 locked: edge 51.25±0.96 a hand over 2000 deals, wins 33.30% vs 4.51%, threw the winner 7.58% vs 10.24%, wall 24.38%
+card c: expert vs run:bun rivals/coach.js 0.72 locked: edge 65.11±1.22 a hand over 1000 deals, wins 39.27% vs 3.08%, threw the winner 7.08% vs 12.50%, wall 15.30%
+card c: expert vs run:bun rivals/room.js default: edge 66.87±1.13 a hand over 1000 deals, wins 41.38% vs 3.15%, threw the winner 7.60% vs 16.10%, wall 10.95%
+card c: expert vs run:bun rivals/room.js literal: edge 66.94±1.23 a hand over 1000 deals, wins 41.27% vs 3.20%, threw the winner 7.62% vs 15.60%, wall 11.05%
+card c: expert vs run:rivals/tutor/out/tutor literal: edge 53.65±1.46 a hand over 1000 deals, wins 34.10% vs 4.55%, threw the winner 8.57% vs 10.75%, wall 22.70%

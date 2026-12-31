@@ -1,0 +1,16 @@
+[package]
+name = "charleston"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A fast American mahjong engine and bot that can tell skill from luck"
+license = "MIT"
+repository = "https://github.com/alexander-michaelides/charleston"
+keywords = ["mahjong", "american-mahjong", "game-ai", "simulation"]
+categories = ["games", "simulation"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
